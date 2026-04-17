@@ -1,0 +1,18 @@
+const PediatricOrthoRevision = ({ onBack, onPractice }: RevisionProps) => {
+  const [activeTopic, setActiveTopic] = useState<"menu" | "ddh" | "ctev" | "femur">("menu");
+
+  if (activeTopic === "ctev") return <CTEVRevision onBack={() => setActiveTopic("menu")} onPractice={onPractice} />;
+  if (activeTopic === "ddh") return <DDHRevision onBack={() => setActiveTopic("menu")} onPractice={onPractice} />;
+  if (activeTopic === "femur") return <PediatricFemurRevision onBack={() => setActiveTopic("menu")} />;
+
+  return (
+    <motion.div className="max-w-4xl mx-auto px-4 py-16">
+      <h2 className="text-3xl font-black uppercase italic italic mb-2">Pediatric <span className="text-indigo-600">Review Portal</span></h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        <button onClick={() => setActiveTopic("ddh")} className="p-8 bg-white border rounded-[2.5rem] hover:shadow-2xl">DDH Guide</button>
+        <button onClick={() => setActiveTopic("ctev")} className="p-8 bg-white border rounded-[2.5rem] hover:shadow-2xl">CTEV Grading</button>
+        <button onClick={() => setActiveTopic("femur")} className="p-8 bg-white border rounded-[2.5rem] hover:shadow-2xl">Femur Masterclass</button>
+      </div>
+    </motion.div>
+  );
+};

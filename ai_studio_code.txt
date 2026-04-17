@@ -1,0 +1,20 @@
+src/
+├── App.tsx                 # Main application router
+├── main.tsx                # React entry point
+├── index.css               # Tailwind & Global styles
+├── components/             # UI Components
+│   ├── Dashboard.tsx       # Main launchpad
+│   ├── Navbar.tsx          # Nav & Global Clock (Baghdad)
+│   ├── Header.tsx          # Branding Header
+│   ├── QuestionBank.tsx    # MCQ Engine
+│   ├── PathologyViva.tsx   # AI Examiner (Gemini Powered)
+│   ├── PediatricOrtho/     # Specialized Revision Modules
+│   │   ├── PediatricOrthoRevision.tsx # Portal Home
+│   │   ├── DDHRevision.tsx            # Hip Masterclass
+│   │   ├── CTEVRevision.tsx           # Clubfoot Mastery
+│   └── UploadImage.tsx     # Image utility
+├── data/                   # Static Content
+│   ├── questions.ts        # MCQ Bank (Trauma, Pathology, etc.)
+│   └── constants.ts        # Global strings
+└── services/               # Logic & Integrations
+    └── aiService.ts        # Gemini AI configuration

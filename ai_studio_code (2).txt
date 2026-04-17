@@ -1,0 +1,23 @@
+export const QUESTION_BANK: Record<string, Question[]> = {
+  trauma: [
+    {
+      id: "t1",
+      category: "trauma",
+      question: "Most common complication of tibial fracture?",
+      options: ["Non-union", "Compartment syndrome", "Infection", "Malunion"],
+      answer: "Compartment syndrome",
+      explanation: "Compartment syndrome is a surgical emergency and the most common limb-threatening complication of tibial fractures."
+    },
+    // ... more trauma questions
+  ],
+  pathology: [
+    {
+      id: "p1",
+      category: "pathology",
+      question: "Most common primary malignant bone tumor in children?",
+      options: ["Osteosarcoma", "Ewing sarcoma", "Chondrosarcoma", "Multiple myeloma"],
+      answer: "Osteosarcoma",
+      explanation: "Typically occurs in the metaphyseal region of long bones like the distal femur."
+    }
+  ]
+};

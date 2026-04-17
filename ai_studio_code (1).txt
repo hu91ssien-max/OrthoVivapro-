@@ -1,0 +1,37 @@
+import { useState } from "react";
+import Navbar from "./components/Navbar";
+import Dashboard from "./components/Dashboard";
+import QuestionBank from "./components/QuestionBank";
+import PediatricOrthoRevision from "./components/PediatricOrthoRevision";
+import PathologyViva from "./components/PathologyViva";
+
+export default function App() {
+  const [page, setPage] = useState("dashboard");
+  const [category, setCategory] = useState("trauma");
+
+  return (
+    <div className="min-h-screen bg-gray-50/50 selection:bg-indigo-100 selection:text-indigo-900">
+      <Navbar setPage={setPage} />
+      <main>
+        {page === "dashboard" && (
+          <Dashboard onSelect={(cat, mode) => { setCategory(cat); setPage(mode); }} />
+        )}
+        {page === "mcq" && <QuestionBank category={category} />}
+        {page === "revision" && (
+          <>
+            {category === "pediatric" ? (
+              <PediatricOrthoRevision onBack={() => setPage("dashboard")} onPractice={() => setPage("mcq")} />
+            ) : category === "pathology" ? (
+              <PathologyViva onBack={() => setPage("dashboard")} />
+            ) : (
+              <div className="max-w-4xl mx-auto py-20 text-center">
+                <h2 className="text-2xl font-bold">Revision Coming Soon</h2>
+                <button onClick={() => setPage("dashboard")} className="mt-8 px-8 py-3 bg-indigo-600 text-white rounded-xl">Back</button>
+              </div>
+            )}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

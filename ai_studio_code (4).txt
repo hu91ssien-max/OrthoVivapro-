@@ -1,0 +1,18 @@
+const PathologyViva = ({ onBack }: PathologyVivaProps) => {
+  const [messages, setMessages] = useState<Message[]>([]);
+  
+  const initiateViva = async () => {
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: "Start a viva session for an orthopedic pathology board exam resident..."
+    });
+    setMessages([{ role: 'examiner', content: response.text }]);
+  };
+
+  return (
+    <div className="flex flex-col h-screen">
+      {/* Messaging UI logic with motion animations */}
+    </div>
+  );
+};
